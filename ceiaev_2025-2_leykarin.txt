@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Ley Karin | CEIA Ester Villarreal Castillo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf8; /* Warm Neutral Background */
+            color: #4a4a4a;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 9999px;
+        }
+        .nav-link.active, .nav-link:hover {
+            background-color: #eaddd7; /* Subtle Accent */
+            color: #333;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: all 0.3s ease;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #a38560; /* Accent Color */
+            color: #a38560;
+            font-weight: 600;
+        }
+        .step-circle {
+            background-color: #eaddd7;
+            color: #a38560;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .step-line {
+            width: 2px;
+            background-color: #eaddd7;
+            flex-grow: 1;
+            margin: 0 auto;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            max-height: 400px;
+            margin: 1rem auto;
+        }
+        .read-aloud-button {
+            background-color: #a38560;
+            color: white;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s;
+            vertical-align: middle;
+        }
+        .read-aloud-button:hover {
+            background-color: #8c735c;
+        }
+        .read-aloud-button.playing {
+            background-color: #6b5b4c;
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center">
+                    <div class="font-bold text-xl text-[#a38560]">Guía Ley Karin | CEIA Ester Villarreal Castillo</div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-2 text-sm">
+                    <a href="#ley-karin" class="nav-link active">Ley Karin</a>
+                    <a href="#marcos-legales" class="nav-link">Marcos Legales</a>
+                    <a href="#conductas" class="nav-link">Conductas</a>
+                    <a href="#protocolo" class="nav-link">Protocolo</a>
+                    <a href="#orientaciones" class="nav-link">Orientaciones</a>
+                    <a href="#referencias" class="nav-link">Referencias</a>
+                </nav>
+                <div class="md:hidden">
+                    <select id="mobile-nav" class="bg-white border border-gray-300 rounded-md p-2 text-sm">
+                        <option value="#ley-karin">Ley Karin</option>
+                        <option value="#marcos-legales">Marcos Legales</option>
+                        <option value="#conductas">Conductas</option>
+                        <option value="#protocolo">Protocolo</option>
+                        <option value="#orientaciones">Orientaciones</option>
+                        <option value="#referencias">Referencias</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Section 1: Ley Karin -->
+        <section id="ley-karin" class="scroll-mt-20">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-[#a38560] mb-4">Ley Karin (N° 21.643) <span aria-hidden="true">🛡️</span> <button class="read-aloud-button" aria-label="Reproducir audio de la sección Ley Karin" data-section="ley-karin-content">🔊 Escuchar</button></h1>
+                <p class="text-lg max-w-3xl mx-auto text-gray-600" id="ley-karin-content">Una guía integral para entender la prevención, investigación y sanción del acoso y la violencia en el trabajo, con un enfoque específico en el sector público educacional chileno. Su objetivo es asegurar ambientes laborales seguros y respetuosos para todos. Esta ley introduce un marco legal robusto para abordar el acoso laboral, el acoso sexual y la violencia en el trabajo, fortaleciendo los procedimientos de investigación y regulando medidas de prevención y resguardo.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4">Objetivos y Principios <span aria-hidden="true">🎯</span> <button class="read-aloud-button" aria-label="Reproducir audio de objetivos y principios" data-section="objetivos-principios-content,principios-detallados,objetivos-principales-content">🔊 Escuchar</button></h2>
+                    <p class="mb-4 text-gray-700 text-justify" id="objetivos-principios-content">Esta sección introduce los pilares fundamentales de la Ley Karin. La ley no solo busca sancionar las conductas de acoso y violencia, sino principalmente crear una cultura de prevención y respeto en todos los espacios laborales. A través de sus principios rectores, se busca garantizar que todos los procedimientos de denuncia e investigación sean justos, rápidos y protejan la dignidad de todas las personas involucradas.</p>
+                    <p class="text-gray-700 mb-4 text-justify" id="principios-detallados">Los principios clave que rigen la aplicación de la Ley Karin, reforzados por el Reglamento del Ministerio del Trabajo, son: <strong>Confidencialidad</strong>, <strong>Imparcialidad</strong>, <strong>Celeridad</strong>, <strong>Perspectiva de Género</strong>, <strong>No discriminación</strong>, <strong>No revictimización</strong> (evitar causar sufrimiento adicional a la víctima durante la investigación), y <strong>Debido Proceso</strong> (garantizar un procedimiento justo y equitativo para todas las partes).</p>
+                    <p class="text-gray-700 text-justify" id="objetivos-principales-content">El objetivo principal de la Ley Karin es erradicar el acoso laboral, el acoso sexual y la violencia en el trabajo, promoviendo ambientes laborales seguros, saludables y libres de toda forma de maltrato para todos los funcionarios y funcionarias del sector educacional. Esto incluye la violencia ejercida por terceros, como apoderados o estudiantes, en el contexto educativo.</p>
+                </div>
+                <div class="card">
+                    <div class="chart-container">
+                        <canvas id="principiosChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Marcos Legales -->
+        <section id="marcos-legales" class="scroll-mt-20 pt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Jerarquía y Aplicación de Normativas <span aria-hidden="true">🏛️</span> <button class="read-aloud-button" aria-label="Reproducir audio de jerarquía y aplicación de normativas" data-section="marcos-legales-intro">🔊 Escuchar</button></h2>
+                <p class="text-lg max-w-3xl mx-auto text-gray-600" id="marcos-legales-intro">La Ley Karin no opera de forma aislada, sino que se integra y complementa con otros estatutos y leyes que regulan al personal de la educación pública en Chile. Comprender esta interacción y jerarquía es crucial para saber qué normativa aplica en cada caso y cómo se complementan para proteger los derechos de docentes y asistentes de la educación, así como para establecer las responsabilidades de los empleadores.</p>
+            </div>
+
+            <div class="card">
+                <div id="legal-framework-tabs" class="flex flex-wrap justify-center border-b border-gray-200 mb-6">
+                    <button data-target="docente" class="tab-button p-4 active">Estatuto Docente <span aria-hidden="true">🧑‍🏫</span></button>
+                    <button data-target="asistentes" class="tab-button p-4">Asistentes de la Educación <span aria-hidden="true">🧑‍🎓</span></button>
+                    <button data-target="administrativo" class="tab-button p-4">Estatuto Administrativo <span aria-hidden="true">🏢</span></button>
+                    <button data-target="educacion" class="tab-button p-4">Ley de Educación Pública <span aria-hidden="true">📚</span></button>
+                </div>
+                <div id="legal-framework-content">
+                    <!-- Content will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Conductas -->
+        <section id="conductas" class="scroll-mt-20 pt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Identificando las Conductas <span aria-hidden="true">🔍</span> <button class="read-aloud-button" aria-label="Reproducir audio de identificando las conductas" data-section="conductas-intro">🔊 Escuchar</button></h2>
+                <p class="text-lg max-w-3xl mx-auto text-gray-600" id="conductas-intro">Es fundamental saber diferenciar entre comportamientos inadecuados y aquellos que constituyen acoso o violencia según la Ley Karin. No todo conflicto o situación desagradable es acoso. Esta sección presenta una tabla interactiva que ayuda a distinguir claramente entre actos de incivilidad, que son faltas de respeto, y conductas que, por su naturaleza o gravedad, requieren una intervención formal y pueden acarrear sanciones severas.</p>
+            </div>
+            <div class="card">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="border-r border-gray-200 pr-4">
+                        <h3 class="text-xl font-bold text-yellow-600 mb-2">Conductas Incívicas <span aria-hidden="true">🤝</span> <button class="read-aloud-button" aria-label="Reproducir audio de conductas incívicas" data-section="incivicas-desc,incivicas-list">🔊 Escuchar</button></h3>
+                        <p class="text-sm text-gray-600 mb-4 text-justify" id="incivicas-desc">Comportamientos descorteses o groseros que, aunque violan las normas de respeto mutuo, carecen de una clara intención de dañar o perjudicar gravemente. A menudo surgen del descuido de las normas sociales y pueden ser el inicio de una escalada de violencia si no se abordan a tiempo. Ejemplos incluyen: usar un tono de voz inapropiado o agresivo, ignorar a un colega de forma deliberada pero esporádica, hacer gestos de molestia o desaprobación, no saludar o ser poco amable de forma ocasional, hacer críticas destructivas no constructivas en una ocasión aislada, interrupciones constantes en reuniones o conversaciones, sarcasmo o comentarios despectivos sutiles, o desprecio por el tiempo o el trabajo ajeno.</p>
+                        <ul id="incivicas-list" class="space-y-2 text-sm">
+                            <!-- JS will populate this -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-red-600 mb-2">Acoso y Violencia (Ley Karin) <span aria-hidden="true">🚫</span> <button class="read-aloud-button" aria-label="Reproducir audio de acoso y violencia" data-section="acoso-desc,acoso-list">🔊 Escuchar</button></h3>
+                        <p class="text-sm text-gray-600 mb-4 text-justify" id="acoso-desc">Conductas graves que causan menoscabo, maltrato o humillación. Esto incluye tanto el acoso sexual como el laboral, así como la violencia en el trabajo. Estas conductas, que pueden manifestarse una sola vez o de manera repetida, amenazan la situación laboral o la integridad física y/o psíquica de la persona, son contrarias a la dignidad y pueden generar enfermedades.</p>
+                         <ul id="acoso-list" class="space-y-2 text-sm">
+                            <!-- JS will populate this -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Protocolo -->
+        <section id="protocolo" class="scroll-mt-20 pt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Propuesta de Protocolo de Acción para el Establecimiento <span aria-hidden="true">📝</span> <button class="read-aloud-button" aria-label="Reproducir audio de propuesta de protocolo de acción" data-section="protocolo-intro">🔊 Escuchar</button></h2>
+                <p class="text-lg max-w-3xl mx-auto text-gray-600" id="protocolo-intro">Saber cómo actuar es clave. Aquí se presenta una propuesta de protocolo de acción claro y secuencial para nuestro establecimiento educativo, destacando el rol fundamental de la Coordinadora de Convivencia Escolar como primera receptora de denuncias. Este flujo, basado en la Ley Karin y sus reglamentos, asegura una acogida experta y el cumplimiento de los pasos formales ante el empleador (SLEP Elqui).</p>
+                <button class="read-aloud-button mt-4" onclick="toggleModal('sumario-modal')">¿Qué es una Investigación Sumaria o Sumario Administrativo? ℹ️</button>
+            </div>
+            <div class="card">
+                <div id="protocolo-steps" class="space-y-4">
+                    <!-- Protocol steps will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Orientaciones -->
+        <section id="orientaciones" class="scroll-mt-20 pt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Orientaciones Técnicas y Derechos <span aria-hidden="true">💡</span> <button class="read-aloud-button" aria-label="Reproducir audio de orientaciones técnicas y derechos" data-section="orientaciones-intro">🔊 Escuchar</button></h2>
+                 <p class="text-lg max-w-3xl mx-auto text-gray-600" id="orientaciones-intro">Esta sección final consolida la información más relevante en orientaciones prácticas y un resumen de los derechos de toda la comunidad educativa. Se basa en las directrices de la Superintendencia de Seguridad Social (SUSESO) y la normativa vigente para entregar recomendaciones concretas sobre la prevención de riesgos psicosociales y el fomento de un ambiente de trabajo saludable y respetuoso para todos en el Colegio Ester Villarreal.</p>
+            </div>
+            <div class="grid md:grid-cols-1 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Humanizar el Trabajo: Una Mirada Integral <span aria-hidden="true">❤️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre humanizar el trabajo" data-section="humanizar-trabajo-content">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="humanizar-trabajo-content">La Ley Karin es un avance fundamental, pero es importante comprender que es parte de un marco mucho más amplio que busca **humanizar el trabajo**. No se trata solo de cumplir con un protocolo de denuncia, sino de transformar la cultura organizacional para que sea un espacio de bienestar, respeto y desarrollo para todas las personas. Esto implica ir más allá de la sanción y enfocarse en la **prevención activa**, entendiendo que las relaciones interpersonales saludables, la equidad de género y el cuidado de la salud mental son obligaciones legales y éticas que construyen ambientes laborales más justos y productivos.</p>
+                </div>
+
+                 <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Conciliación y Corresponsabilidad: Un Acto de Cuidado Mutuo <span aria-hidden="true">⚖️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre conciliación y corresponsabilidad" data-section="conciliacion-content,conciliacion-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="conciliacion-content">La **Ley de Conciliación de la Vida Personal, Familiar y Laboral (N° 21.645)** otorga derechos importantes, como la flexibilidad de la jornada para personas cuidadoras. Sin embargo, el ejercicio de estos derechos debe enmarcarse en una cultura de **corresponsabilidad y cuidado mutuo**. Esto se conecta directamente con el espíritu preventivo de la Ley Karin.</p>
+                    <ul id="conciliacion-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Planificación y Diálogo:</strong> Al solicitar beneficios como la flexibilidad horaria o días administrativos, es un acto de respeto y ciudadanía organizacional coordinarse con el equipo y la jefatura. El objetivo es asegurar la continuidad del servicio educativo sin sobrecargar a los demás.</li>
+                        <li><strong>Prevenir la Sobrecarga:</strong> La falta de planificación puede generar sobrecarga laboral en los colegas, uno de los riesgos psicosociales más importantes y un caldo de cultivo para el estrés y el conflicto.</li>
+                        <li><strong>Un Derecho no anula un Deber:</strong> Ejercer un derecho no nos exime del deber de colaborar y velar por el bienestar del equipo. Esta colaboración activa es una forma concreta de prevenir el acoso y construir un ambiente laboral saludable para todos.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">¿Quién Puede Denunciar y Cómo? Puntos Clave <span aria-hidden="true">✍️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre quién puede denunciar" data-section="quien-denuncia-content,quien-denuncia-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="quien-denuncia-content">Para garantizar un proceso válido y proteger a todas las partes, es fundamental tener claridad sobre cómo se debe iniciar una denuncia según la Ley Karin:</p>
+                    <ul id="quien-denuncia-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>La denuncia no es anónima:</strong> Debe ser realizada por la persona afectada, quien deberá identificarse con su nombre completo y datos de contacto (correo electrónico o domicilio) para ser notificada durante el proceso.</li>
+                        <li><strong>Denuncia por un tercero:</strong> Si un tercero (como un directivo, colega, o representante gremial) presenta la denuncia, debe contar obligatoriamente con la **autorización explícita** de la persona afectada. Sin esta autorización, la denuncia no puede ser tramitada.</li>
+                        <li><strong>Testigos:</strong> Los testigos son fundamentales para la etapa de *investigación*, pero la denuncia debe ser siempre interpuesta por la persona afectada o alguien debidamente autorizado por ella.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Confidencialidad y Derechos Durante la Investigación <span aria-hidden="true">🤫</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre confidencialidad y derechos" data-section="confidencialidad-content,confidencialidad-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="confidencialidad-content">El principio de confidencialidad es esencial para proteger a todos los involucrados. Tanto la persona denunciante como la denunciada y los testigos tienen derechos y deberes claros:</p>
+                    <ul id="confidencialidad-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Prohibición de divulgación:</strong> Todo el procedimiento de investigación es confidencial. Queda estrictamente prohibido divulgarlo, comentarlo o hacerlo público por cualquier medio. El incumplimiento de este deber puede acarrear responsabilidades.</li>
+                        <li><strong>Derecho a asesoría legal:</strong> La confidencialidad no impide que la persona denunciante o denunciada busque asesoría legal con un abogado de su confianza.</li>
+                        <li><strong>Derecho a presentar pruebas:</strong> La persona denunciante tiene derecho a entregar su testimonio por escrito, así como todas las pruebas que respalden sus dichos (correos, mensajes, etc.).</li>
+                        <li><strong>Derecho a solicitar diligencias:</strong> La persona afectada puede solicitar a quien investiga que se realicen procedimientos o diligencias específicas que considere necesarias para aclarar los hechos, siempre que sean legales y pertinentes.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Abordaje de Conductas Incívicas: Mediación y Diálogo <span aria-hidden="true">💬</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre el abordaje de conductas incívicas" data-section="incivicas-abordaje-content,incivicas-abordaje-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="incivicas-abordaje-content">No todos los conflictos deben escalar a una investigación formal. Las **conductas incívicas**, aunque inadecuadas, pueden y deben ser gestionadas a nivel local para prevenir su escalada. El objetivo es "rayar la cancha" a tiempo y restaurar el buen trato.</p>
+                    <ul id="incivicas-abordaje-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Diálogo Directo:</strong> Siempre que sea seguro y posible, la primera opción es una conversación respetuosa entre las partes, facilitada por la jefatura directa.</li>
+                        <li><strong>Mediación:</strong> Si el diálogo directo no es suficiente, la **Coordinadora de Convivencia Escolar**, gracias a su capacitación, puede actuar como mediadora para ayudar a las partes a encontrar una solución.</li>
+                        <li><strong>Conciliación:</strong> En casos más complejos, se pueden buscar acuerdos formales que queden registrados, siempre con un enfoque reparatorio.</li>
+                        <li><strong>¿Cuándo derivar?:</strong> Solo si estas estrategias no funcionan o si la conducta es grave y se ajusta a la definición de acoso o violencia, se debe activar el protocolo formal de denuncia ante el empleador.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Protocolo de Vigilancia de Riesgos Psicosociales: La Prevención Activa <span aria-hidden="true">🧠</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre el protocolo de riesgos psicosociales" data-section="protocolo-psicosocial-content,protocolo-psicosocial-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="protocolo-psicosocial-content">La Ley Karin se enfoca en sancionar, pero su espíritu es la prevención. La herramienta más importante para esto es el **Protocolo de Vigilancia de Riesgos Psicosociales en el Trabajo** del MINSAL y SUSESO. Su objetivo es identificar y controlar a tiempo las condiciones laborales que pueden dañar la salud mental de los trabajadores, que son a menudo el origen de situaciones de acoso y violencia. Para el SLEP Elqui, su correcta implementación es una obligación legal y la base para un ambiente laboral sano.</p>
+                    <ul id="protocolo-psicosocial-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>¿Qué es?:</strong> Es una metodología obligatoria para medir y gestionar los riesgos en la organización del trabajo (carga laboral, liderazgo, trato justo, etc.) que pueden afectar la salud mental.</li>
+                        <li><strong>¿Cómo funciona?:</strong> Se aplica periódicamente (cada dos años) el cuestionario **CEAL-SM / SUSESO**, que es anónimo y confidencial. Sus resultados muestran el nivel de riesgo (bajo, medio o alto).</li>
+                        <li><strong>¿Qué se hace con los resultados?:</strong> Basado en el diagnóstico, el SLEP Elqui, con la participación de los funcionarios, debe crear e implementar un plan de acción con medidas concretas para mejorar las dimensiones de mayor riesgo.</li>
+                        <li><strong>Conexión con Ley Karin:</strong> Un buen ambiente psicosocial, gestionado a través de este protocolo, es la principal barrera de prevención contra el acoso laboral. Ataca el problema de raíz, antes de que escale.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">El Rol Fundamental del Comité de Aplicación (CdeA) <span aria-hidden="true">👥</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre el Comité de Aplicación" data-section="cda-content,cda-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="cda-content">El éxito del Protocolo de Riesgos Psicosociales depende de la participación activa de los funcionarios, y el **Comité de Aplicación (CdeA)** es la instancia formal para ello. No es solo un trámite, es el motor del proceso de evaluación y mejora.</p>
+                    <ul id="cda-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>¿Qué es?:</strong> Es un comité que debe conformarse en cada centro de trabajo para liderar la implementación del cuestionario CEAL-SM/SUSESO.</li>
+                        <li><strong>Composición Paritaria:</strong> Debe estar integrado por representantes de los trabajadores y del empleador (SLEP Elqui) en igual número, garantizando una mirada equilibrada.</li>
+                        <li><strong>Funciones Clave:</strong> El CdeA es responsable de planificar, difundir, supervisar la aplicación del cuestionario y, muy importante, participar activamente en el análisis de los resultados y en la propuesta de las medidas de mejora.</li>
+                        <li><strong>Capacitación:</strong> El empleador (SLEP Elqui) tiene la obligación de asegurar que los miembros del CdeA reciban la capacitación necesaria para cumplir su rol, la cual es proporcionada por el organismo administrador (mutualidad).</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">La Perspectiva de Género Interseccional en la Práctica <span aria-hidden="true">♀️♂️➕</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de la perspectiva de género interseccional" data-section="perspectiva-genero-interseccional-content,perspectiva-genero-interseccional-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="perspectiva-genero-interseccional-content">Adoptar una perspectiva de género no es solo pensar en hombres y mujeres. La **interseccionalidad** nos invita a reconocer que los riesgos y las desigualdades afectan de manera distinta a las personas según cómo se cruzan sus diversas características (género, clase social, origen, discapacidad, etc.). En la práctica, esto significa:</p>
+                    <ul id="perspectiva-genero-interseccional-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Para los hombres:</strong> Reconocer que los estereotipos de masculinidad (ser "duro", no pedir ayuda, asumir más riesgos) pueden exponerlos a mayores peligros físicos y a ocultar problemas de salud mental.</li>
+                        <li><strong>Para las mujeres:</strong> Visibilizar cómo la "doble carga" (trabajo remunerado y trabajo de cuidados no remunerado) genera mayor estrés, dificulta el desarrollo profesional ("techo de cristal") y aumenta la exposición a exigencias emocionales.</li>
+                        <li><strong>Para las diversidades sexo-genéricas:</strong> Entender que las personas LGBTIQA+ enfrentan riesgos específicos de discriminación, exclusión y violencia por la falta de comprensión sobre su identidad y expresión de género.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Contenido Mínimo del Protocolo de Prevención (Según Dictamen 362/19) <span aria-hidden="true">📋</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio del contenido mínimo del protocolo" data-section="protocolo-minimo-content,protocolo-minimo-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="protocolo-minimo-content">El dictamen es claro: todo empleador, incluido el SLEP Elqui, debe tener un protocolo de prevención. No basta con tener un documento, este debe ser una herramienta activa y su contenido mínimo debe ser el siguiente:</p>
+                    <ul id="protocolo-minimo-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Identificación de peligros y evaluación de riesgos psicosociales:</strong> Realizar un diagnóstico con perspectiva de género para identificar situaciones de riesgo de acoso y violencia.</li>
+                        <li><strong>Medidas para prevenir y controlar riesgos:</strong> Establecer acciones concretas con objetivos medibles para controlar y mejorar continuamente las condiciones laborales.</li>
+                        <li><strong>Información y capacitación:</strong> Realizar capacitaciones periódicas para todos los funcionarios/as sobre los riesgos, las medidas de prevención y los derechos y deberes de cada uno.</li>
+                        <li><strong>Medidas de resguardo:</strong> Definir claramente las medidas para proteger la privacidad y honra de todos los involucrados durante una investigación, así como las acciones a tomar frente a denuncias inconsistentes.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Ciudadanía Organizacional: Habitar los Derechos, Practicar Ciudadanía y Construir Comunidad <span aria-hidden="true">🤝🌍</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de ciudadanía organizacional" data-section="ciudadania-organizacional-content-full">🔊 Escuchar</button></h3>
+                    <div id="ciudadania-organizacional-content-full">
+                        <p class="text-gray-700 mb-3 text-justify" id="ciudadania-organizacional-content-1">La <strong>Ciudadanía Organizacional</strong> se refiere a la capacidad de cada individuo dentro de una institución, como el Colegio Ester Villarreal, de ejercer plenamente sus derechos y deberes, participando activamente en la construcción de un ambiente de trabajo justo, respetuoso y colaborativo. No se limita a cumplir normas, sino a vivir los valores democráticos y éticos en el día a día.</p>
+                        <p class="text-gray-700 mb-3 text-justify" id="ciudadania-organizacional-content-2">En este sentido, el <strong>diálogo</strong> emerge como la herramienta más poderosa para erradicar el rumor, la desinformación y las prácticas que generan malestar emocional, maltrato y violencia. Los rumores son como una maleza que asfixia la confianza y envenena el ambiente, impidiendo que la comunidad florezca. A través de un diálogo abierto, honesto y empático, podemos desmantelar los rumores, aclarar malentendidos y construir puentes de comprensión.</p>
+                        <p class="text-gray-700 mb-3 text-justify" id="ciudadania-organizacional-content-3">La Ley Karin es un avance relevante en cuanto a derechos laborales, pero su verdadero impacto se materializa cuando cada uno de nosotros asume la responsabilidad de cuidarse mutuamente. La <strong>ética laboral</strong> no es solo un conjunto de reglas, es el camino para transformar nuestro espacio de trabajo en un lugar donde la dignidad de cada persona sea innegociable. Es el compromiso de "habitar los derechos", de "practicar ciudadanía" en cada interacción, y de "construir comunidad" no solo dentro de las aulas, sino en cada rincón de nuestra institución y más allá.</p>
+                        <p class="text-gray-700 text-justify" id="ciudadania-organizacional-content-4">En un establecimiento educativo para jóvenes y adultos, esta sensibilidad y humanidad son aún más cruciales. Como nos enseñó <strong>Paulo Freire</strong> en su "Pedagogía del Oprimido", la educación es un acto de liberación que requiere respeto por la autonomía del otro. Reconocer "la otredad" de cada estudiante y colega, como propone <strong>Enrique Dussel</strong>, implica valorar sus experiencias únicas y su dignidad intrínseca. Y cuando surgen conflictos, la <strong>Justicia Restaurativa</strong> de <strong>Howard Zehr</strong> nos guía a buscar la reparación del daño y la reconstrucción de las relaciones, no solo la sanción. Tu participación activa es la clave para un futuro laboral más humano, justo y profundamente conectado.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Primeros Auxilios Emocionales: Cómo Acoger en Momentos de Crisis <span aria-hidden="true">🫂</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de primeros auxilios emocionales" data-section="primeros-auxilios-intro-full">🔊 Escuchar</button></h3>
+                    <div id="primeros-auxilios-intro-full">
+                        <p class="text-gray-700 mb-3 text-justify" id="primeros-auxilios-intro">Ante una situación de violencia, maltrato o malestar emocional intenso, ofrecer "primeros auxilios emocionales" es fundamental. Se trata de una respuesta inicial, sensible y humana, que busca estabilizar a la persona afectada y brindarle un espacio seguro para procesar lo ocurrido, sin presiones. Tu presencia y escucha empática pueden ser el primer paso vital para su recuperación. En nuestro establecimiento, contamos con la <strong>Sala A.E.S. (Acompañamiento Espacio Seguro)</strong>, la cual está a disposición para quien requiera utilizarla, ofreciendo un ambiente de calma y contención.</p>
+                        <h4 class="text-xl font-semibold mb-2">Pasos Clave:</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700" id="primeros-auxilios-pasos">
+                            <li><strong>1. Acoger y Crear un Espacio Seguro:</strong> Busca un lugar tranquilo y privado (como la Sala A.E.S.). Ofrece tu presencia de forma calmada. Pregunta "¿Estás bien? ¿Necesitas algo?" o "¿Cómo puedo ayudarte en este momento?". Valida sus emociones: "Es comprensible que te sientas así". Tu objetivo es transmitir seguridad y apoyo.</li>
+                            <li><strong>2. Escucha Activa y Sin Juicios:</strong> Presta atención plena a lo que la persona expresa, tanto verbalmente como a través de su lenguaje corporal. Evita interrumpir, dar consejos no solicitados o minimizar su experiencia. Puedes reflejar lo que escuchas para confirmar que has comprendido: "Entiendo que te sientes [emoción] por [situación]". Esto ayuda a la persona a sentirse escuchada y validada.</li>
+                            <li><strong>3. No Forzar el Diálogo:</strong> Es crucial respetar el ritmo de la persona. Si no está lista para hablar o compartir detalles, no la presiones. A veces, solo tu presencia silenciosa y tu disposición a escuchar son suficientes. Puedes decir: "No necesitas hablar si no quieres, solo quiero que sepas que estoy aquí para ti" o "Cuando te sientas lista, me dices".</li>
+                            <li><strong>4. Ofrecer Apoyo Práctico y Recursos:</strong> Una vez que la persona esté más estable, puedes ofrecer ayuda práctica (ej. un vaso de agua, un pañuelo) o informarle sobre los recursos disponibles en el colegio (psicólogos, orientadores, encargados de convivencia) o redes externas, si es apropiado y ella lo permite. Recuérdale que no está sola.</li>
+                            <li><strong>5. Cuidado Mutuo y Ética del Cuidado:</strong> Este acto de acogida es una manifestación concreta de la ética del cuidado. Al ofrecer estos primeros auxilios emocionales, no solo apoyas a un colega o estudiante, sino que fortaleces el tejido de nuestra comunidad, demostrando que el bienestar de cada persona nos importa a todos y todas.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Derechos de la Comunidad Educativa <span aria-hidden="true">⚖️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de derechos de la comunidad educativa" data-section="derechos-comunidad-content,derechos-comunidad-list">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="derechos-comunidad-content">La Ley Karin y las normativas asociadas protegen a todos los miembros de la comunidad educativa, promoviendo un ambiente seguro y digno. Es fundamental que cada estamento conozca sus derechos y responsabilidades:</p>
+                    <ul id="derechos-comunidad-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Funcionarios/as (docentes y asistentes):</strong> Tienen derecho a un ambiente de trabajo libre de violencia y acoso, a denunciar de forma segura y confidencial sin temor a represalias, y a recibir protección y apoyo psicológico durante y después de los procesos de investigación. Sus deberes incluyen ejercer su función de forma idóona, respetar las normas del establecimiento y mantener un trato respetuoso y no discriminatorio.</li>
+                        <li><strong>Estudiantes:</strong> Tienen derecho a un ambiente de aprendizaje seguro, libre de violencia y discriminación, y a que los adultos responsables (docentes, asistentes, directivos) modelen conductas de respeto y sana convivencia. Sus deberes incluyen brindar un trato digno, asistir a clases, cuidar la infraestructura y respetar el reglamento interno.</li>
+                        <li><strong>Apoderados:</strong> Tienen derecho a ser informados sobre los protocolos de prevención y acción ante el acoso y la violencia, y a que el establecimiento garantice un entorno seguro y protector para sus hijos/as. Sus deberes incluyen educar a sus hijos, informarse sobre el PEI y RICE, asistir a reuniones y justificar inasistencias.</li>
+                        <li><strong>Empleador (SLEP Elqui):</strong> Tiene el deber legal y moral de prevenir activamente el acoso y la violencia, investigar diligentemente las denuncias, aplicar las sanciones correspondientes y garantizar la implementación de protocolos efectivos, así como la capacitación continua de todo su personal en estas materias.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Deberes de la Comunidad Educativa: La Responsabilidad en Cada Etapa <span aria-hidden="true">🤝</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de deberes de la comunidad educativa" data-section="deberes-comunidad-content-full">🔊 Escuchar</button></h3>
+                    <div id="deberes-comunidad-content-full">
+                        <p class="text-gray-700 mb-3 text-justify" id="deberes-comunidad-content">En el ámbito de los derechos humanos, y particularmente en el contexto educativo, es fundamental comprender que los derechos y los deberes son dos caras de la misma moneda: son complementarios y se refuerzan mutuamente. Ejercer un derecho implica inherentemente asumir la responsabilidad de los propios actos, y esta responsabilidad debe ser entendida y practicada según la madurez y etapa de desarrollo de cada persona.</p>
+                        <p class="text-gray-700 mb-3 text-justify" id="deberes-comunidad-content-2">Desde la perspectiva de los <strong>derechos fundamentales</strong>, reconocidos por la Constitución y tratados internacionales (como los promovidos por la OIT y UNICEF), cada individuo tiene la libertad y la autonomía para actuar, pero estas libertades conllevan la obligación de respetar los derechos de los demás y contribuir al bien común. La OIT, por ejemplo, enfatiza la importancia del diálogo social y la responsabilidad compartida entre trabajadores y empleadores para un ambiente laboral justo y productivo. UNICEF, por su parte, subraya que, si bien los niños, niñas y adolescentes son sujetos de derechos, su ejercicio debe ir acompañado de una comprensión progresiva de sus deberes y responsabilidades en la construcción de una sociedad más justa.</p>
+                        <p class="text-gray-700 text-justify" id="deberes-comunidad-content-3">En nuestro establecimiento para jóvenes y adultos, esto significa que, a medida que nuestros estudiantes y funcionarios avanzan en su desarrollo personal y profesional, su capacidad de discernimiento y la comprensión de las consecuencias de sus acciones se amplían. Por lo tanto, se espera una mayor **responsabilidad ética** en sus interacciones y en el cumplimiento de las normativas. La madurez implica no solo conocer los derechos que nos asisten, sino también los deberes que nos vinculan con la comunidad, promoviendo un equilibrio que es esencial para una convivencia armónica y el desarrollo integral de todas y todos.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">El Ecosistema del Cuidado y la Formación: Convivencia, Buena Enseñanza, Ciudadanía y Ley Karin <span aria-hidden="true">🔗</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de relación entre planes y Ley Karin" data-section="relacion-planes-content">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="relacion-planes-content">La Ley Karin no actúa en el vacío, sino que se integra a un robusto **ecosistema de cuidado y formación** en el sector educativo. La **Política Nacional de Convivencia Educativa** y el **Marco para la Buena Enseñanza** (especialmente su Dominio B) establecen la base ética y pedagógica, relevando el **cuidado mutuo** y la creación de un **ambiente propicio para el aprendizaje** basado en el respeto y la confianza. Sobre estos pilares, el **Plan de Formación Ciudadana (Ley 20.911)** fomenta las competencias para una vida democrática. El **Plan de Gestión de Convivencia Escolar (PGCE)** y el **PISE** (que vela por la seguridad física, emocional y psicológica) traducen estos principios en acciones concretas. Finalmente, la **Ley Karin** actúa como el marco legal específico que protege este ecosistema en el ámbito laboral, estableciendo el procedimiento formal cuando los valores de respeto y dignidad son vulnerados entre los trabajadores.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">La Prevención se Construye con Participación: El Poder de la Comunidad <span aria-hidden="true">📣</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio sobre participación y prevención" data-section="prevencion-participacion-content">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="prevencion-participacion-content">Si bien la Ley Karin es un medio legal para detener la violencia, su verdadero espíritu es preventivo. Una cultura de prevención se nutre de la participación activa de todos. Es un imperativo que cada miembro de la comunidad conozca y utilice las instancias de diálogo y representación existentes: el **Consejo Escolar**, el **Consejo de Profesores**, los **gremios**, los **sindicatos** y los **representantes de funcionarios no afiliados**. Estas instancias son los canales para una comunicación fluida y el respeto a los conductos regulares. Del mismo modo, los **Centros de Estudiantes** son actores clave; apoyar su autonomía y formación como dirigentes es sembrar ciudadanía. Para una comunidad como el CEIA Ester Villarreal, con sedes en diversos territorios, esta participación es vital. Reconocer y respetar las dinámicas propias de cada sede es valorar una diversidad que nos fortalece. Es fundamental que entre todas las sedes se teja una red de apoyo y colaboración, pues es a través del diálogo, la escucha y la confianza que se fortalecen los lazos, se transforman los conflictos y se construyen espacios de verdadera reconciliación comunitaria.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Rol y Función del Comité Paritario de Higiene y Seguridad <span aria-hidden="true">👷‍♀️👷‍♂️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de rol del Comité Paritario" data-section="comite-paritario-content">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="comite-paritario-content">El Comité Paritario de Higiene y Seguridad (CPHS) es una instancia fundamental en la prevención de riesgos laborales. Compuesto por representantes del empleador y de los trabajadores, su función principal es vigilar el cumplimiento de las normas de higiene y seguridad. Con la entrada en vigencia de la Ley Karin y el Decreto Supremo N°44 de SUSESO, el rol del CPHS se amplía explícitamente para incluir la identificación, evaluación y control de los riesgos psicosociales en el ambiente de trabajo. Esto significa que el Comité Paritario debe participar activamente en la elaboración y seguimiento del mapa de riesgos psicosociales, proponer medidas preventivas contra el acoso y la violencia laboral, y colaborar en la investigación de estos casos, siempre respetando la confidencialidad y los procedimientos establecidos. Su labor es crucial para fomentar un ambiente de trabajo seguro y saludable, en línea con las exigencias de la nueva legislación.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Rol de Sindicatos y Gremios en el Acompañamiento a Trabajadores <span aria-hidden="true">🤝🗣️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de rol de Sindicatos y Gremios" data-section="sindicatos-gremios-content,sindicatos-gremios-list,sindicatos-gremios-conclusion">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="sindicatos-gremios-content">Los sindicatos y gremios juegan un papel vital en la protección y defensa de los derechos de los trabajadores, especialmente en situaciones de acoso o violencia laboral. Su rol incluye:</p>
+                    <ul id="sindicatos-gremios-list" class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Asesoría y Orientación:</strong> Proporcionar información y guía a los trabajadores (denunciantes o denunciados) sobre sus derechos, los procedimientos legales y las opciones disponibles.</li>
+                        <li><strong>Acompañamiento en Denuncias:</strong> Ofrecer apoyo durante el proceso de denuncia, pudiendo acompañar al trabajador ante el empleador o la Dirección del Trabajo, asegurando que su voz sea escuchada y sus derechos respetados.</li>
+                        <li><strong>Mediación y Negociación:</strong> En algunos casos, pueden actuar como mediadores para buscar soluciones consensuadas, o negociar con el empleador medidas de protección o reparación.</li>
+                        <li><strong>Representación Legal:</strong> En situaciones más complejas, pueden facilitar el acceso a asesoría legal para sus afiliados, garantizando una defensa adecuada.</li>
+                        <li><strong>Vigilancia y Fiscalización:</strong> Monitorear que los protocolos internos y la Ley Karin se apliquen correctamente, y denunciar cualquier irregularidad ante las autoridades competentes.</li>
+                        <li><strong>Apoyo Psicosocial:</strong> Aunque no son terapeutas, pueden ser un primer punto de apoyo emocional y derivar a profesionales si es necesario.</li>
+                    </ul>
+                    <p class="text-gray-700 mt-4 text-justify" id="sindicatos-gremios-conclusion">Su participación contribuye a asegurar un proceso justo y a fortalecer la posición del trabajador en situaciones delicadas, promoviendo la transparencia y el respeto al debido proceso.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-bold mb-4">Prevención y Mapa de Riesgos (SUSESO) <span aria-hidden="true">🗺️</span> <button class="read-aloud-button ml-2" aria-label="Reproducir audio de prevención y mapa de riesgos" data-section="suseso-content">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 mb-3 text-justify" id="suseso-content">La prevención de riesgos psicosociales es una obligación crucial para los empleadores. El Decreto Supremo N°44 de SUSESO, que entra en vigencia el 1 de febrero de 2025, junto con las guías de SUSESO, establecen un marco robusto para identificar y gestionar activamente estos riesgos. Esto implica: <strong>Identificar peligros:</strong> Evaluar exhaustivamente las condiciones de trabajo, la carga laboral, el estilo de liderazgo, las relaciones interpersonales y la organización del trabajo que puedan generar riesgos psicosociales. <strong>Evaluar riesgos:</strong> Medir la probabilidad y severidad del daño a la salud mental y física de los trabajadores a partir de estos peligros. <strong>Crear un Mapa de Riesgos:</strong> Visualizar de forma clara y accesible las áreas o factores de mayor riesgo dentro del establecimiento educativo, utilizando metodologías participativas. <strong>Plan de Acción:</strong> Diseñar e implementar medidas concretas y calendarizadas para mitigar los riesgos identificados, promoviendo un liderazgo positivo, una comunicación efectiva y el fomento de un clima laboral de respeto y bienestar. La participación de los trabajadores en este proceso es fundamental.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Referencias -->
+        <section id="referencias" class="scroll-mt-20 pt-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Referencias <span aria-hidden="true">📚</span> <button class="read-aloud-button" aria-label="Reproducir audio de la sección de referencias" data-section="referencias-content,referencias-list">🔊 Escuchar</button></h2>
+                <p class="text-lg max-w-3xl mx-auto text-gray-600" id="referencias-content">Esta guía ha sido elaborada a partir de la revisión y análisis de los siguientes marcos normativos y documentos técnicos:</p>
+            </div>
+            <div class="card">
+                <ul id="referencias-list" class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Ley N° 21.643, que modifica el Código del Trabajo y otros cuerpos legales en materia de prevención, investigación y sanción del acoso laboral, sexual o de violencia en el trabajo (Ley Karin).</li>
+                    <li>Dictamen N° 362/19 de la Dirección del Trabajo, que fija el sentido y alcance de la Ley N° 21.643.</li>
+                    <li>Decreto N° 21 del Ministerio del Trabajo y Previsión Social, que aprueba el reglamento sobre los procedimientos de investigación de acoso.</li>
+                    <li>Protocolo de Vigilancia de Riesgos Psicosociales en el Trabajo, Ministerio de Salud y Superintendencia de Seguridad Social (SUSESO).</li>
+                    <li>Guía de Transversalización de Género y Riesgos Psicosociales Laborales en Chile, Instituto de Salud Pública (ISP).</li>
+                    <li>Ley N° 21.645, que promueve la conciliación de la vida personal, familiar y laboral.</li>
+                    <li>Ley N° 20.911, que crea el Plan de Formación Ciudadana para los establecimientos educacionales reconocidos por el Estado.</li>
+                    <li>Política Nacional de Convivencia Educativa, Ministerio de Educación.</li>
+                    <li>Marco para la Buena Enseñanza, Ministerio de Educación.</li>
+                    <li>Circular N° 486 de la Superintendencia de Educación, sobre Reglamentos Internos de los establecimientos educacionales.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-6 text-center text-sm">
+            <p>Este es un recurso informativo interactivo basado en la legislación chilena vigente. No reemplaza la asesoría legal profesional.</p>
+            <p>Desarrollado por: Carola Léón Pérez</p>
+            <p>Psicóloga | Estudiante de Magíster en Gobierno y Dirección Pública</p>
+            <p>Especializada en Convivencia Escolar, Enfoque de Derechos y Formación Ciudadana</p>
+            <p>Certificada en Investigación Ley Karin y Procesos Disciplinarios Administrativos</p>
+            <p>c.leon@ceia.ev</p>
+            <p>Para: Colegio Ester Villarreal</p>
+            <p>&copy; 2025 Guía Interactiva Ley Karin</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Sumario Administrativo / Investigación Sumaria -->
+    <div id="sumario-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="toggleModal('sumario-modal')">&times;</span>
+            <h3 class="text-2xl font-bold text-[#a38560] mb-4">¿Qué significa que se inicie una Investigación Sumaria o Sumario Administrativo por Ley Karin? <button class="read-aloud-button ml-2" aria-label="Reproducir audio de qué significa investigación sumaria o sumario administrativo" data-section="sumario-modal-content-text">🔊 Escuchar</button></h3>
+            <div id="sumario-modal-content-text" class="text-gray-700">
+                <p class="mb-4 text-justify">Cuando se inicia una <strong>Investigación Sumaria</strong> o un <strong>Sumario Administrativo</strong> en el contexto de la Ley Karin (Ley N° 21.643), se refiere a un procedimiento formal y reglado que las instituciones públicas, como el SLEP Elqui, deben llevar a cabo para indagar y determinar responsabilidades ante denuncias de acoso laboral, acoso sexual o violencia en el trabajo.</p>
+                <p class="mb-4 text-justify">El objetivo principal de estos procedimientos es esclarecer los hechos, identificar a los responsables (si los hubiere) y aplicar las sanciones disciplinarias correspondientes, garantizando siempre el debido proceso.</p>
+                <h4 class="text-xl font-semibold mb-2">Características Clave:</h4>
+                <ul class="list-disc list-inside mb-4">
+                    <li><strong>Formalidad:</strong> Son procedimientos escritos y reglados, sujetos a plazos y etapas específicas (como se detalla en el Estatuto Administrativo, Ley N° 18.834, que actúa de forma supletoria).</li>
+                    <li><strong>Confidencialidad:</strong> Se debe resguardar la identidad de los denunciantes y de las partes involucradas, así como la información recabada durante la investigación.</li>
+                    <li><strong>Imparcialidad:</strong> La investigación debe ser llevada a cabo por un funcionario imparcial (fiscal), garantizando la objetividad en la recopilación y análisis de pruebas.</li>
+                    <li><strong>Celeridad:</strong> La Ley Karin y las normativas complementarias establecen plazos perentorios (generalmente 30 días para la investigación) para asegurar una resolución oportuna.</li>
+                    <li><strong>Perspectiva de Género:</strong> Se debe aplicar un enfoque que considere las dinámicas de poder y las particularidades de género que pueden influir en los casos de acoso y violencia.</li>
+                    <li><strong>Derecho a Defensa:</strong> Las partes involucradas tienen derecho a ser oídas, a presentar pruebas y a formular descargos.</li>
+                </ul>
+                <p class="mb-4 text-justify">La Contraloría General de la República ha emitido dictámenes (como el N°E523936 de 2024) que instruyen sobre la aplicación de la Ley Karin en organismos públicos, enfatizando la obligatoriedad de estos protocolos y la necesidad de que los reglamentos internos estén actualizados para reflejar estas exigencias.</p>
+                <p class="text-justify">En el caso del Colegio Ester Villarreal, la activación de un sumario o investigación sumaria implicaría la aplicación de los procedimientos internos del Reglamento Interno de Convivencia Escolar (RICE), que deben estar alineados con la Ley Karin y el Estatuto Administrativo, para garantizar una respuesta efectiva y justa ante cualquier denuncia.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Data
+            const legalFrameworks = {
+                docente: {
+                    title: "Estatuto Docente (Ley N° 19.070)",
+                    content: "La Ley Karin se integra al Estatuto Docente, reforzando las obligaciones de probidad y trato digno para los profesionales de la educación. Aunque el Estatuto ya contemplaba normas sobre la conducta, la Ley Karin introduce un marco específico y un procedimiento claro para la investigación y sanción del acoso y la violencia, que antes no estaba detallado. Modifica y complementa las responsabilidades, exigiendo a los empleadores (SLEP) adoptar protocolos de prevención y actuar diligentemente ante las denuncias, asegurando un ambiente de trabajo respetuoso para los docentes."
+                },
+                asistentes: {
+                    title: "Estatuto de Asistentes de la Educación (Ley N° 21.109)",
+                    content: "Para los asistentes de la educación, la Ley Karin es fundamental, ya que su estatuto no contenía un desarrollo tan específico sobre acoso laboral y violencia en el trabajo. La nueva ley llena este vacío, estableciendo definiciones, procedimientos y obligaciones claras. Se aplica directamente, complementando los derechos y deberes ya existentes y asegurando que los asistentes tengan las mismas protecciones y vías de denuncia que el resto de los funcionarios públicos, promoviendo su integridad física y moral."
+                },
+                administrativo: {
+                    title: "Estatuto Administrativo (Ley N° 18.834)",
+                    content: "El Estatuto Administrativo actúa como el marco general para todos los funcionarios públicos en Chile, incluyendo a los del sector educacional. En materias de probidad, deberes y procedimientos disciplinarios, tiene primacía jerárquica y actúa de forma supletoria para todo lo no cubierto por los estatutos especiales (docente y asistentes). La Ley Karin modifica directamente este estatuto, incorporando el acoso como una infracción explícita a la probidad administrativa y estableciendo principios como la confidencialidad, imparcialidad, celeridad y perspectiva de género en las investigaciones sumarias y sumarios administrativos, que son aplicables a todo el sector público."
+                },
+                educacion: {
+                    title: "Ley de Educación Pública (Ley N° 21.040)",
+                    content: "Esta ley establece el marco de funcionamiento de los Servicios Locales de Educación Pública (SLEP), como el SLEP Elqui. La Ley Karin impacta directamente su gestión, ya que obliga a los SLEP, en su rol de sostenedores, a garantizar un ambiente laboral seguro y una sana convivencia, no solo para los estudiantes, sino también para todo el personal. La implementación de los protocolos de prevención y acción contra el acoso y la violencia es una responsabilidad directa e ineludible del SLEP en el marco de esta ley, velando por el pleno desarrollo de los estudiantes y la comunidad educativa."
+                }
+            };
+
+            const conductasData = {
+                incivicas: [
+                    "Usar un tono de voz inapropiado o agresivo.",
+                    "Ignorar a un colega de forma deliberada pero esporádica.",
+                    "Hacer gestos de molestia o desaprobación.",
+                    "No saludar o ser poco amable de forma ocasional.",
+                    "Hacer críticas destructivas no constructivas sobre el trabajo en una ocasión aislada.",
+                    "Interrupciones constantes en reuniones o conversaciones.",
+                    "Sarcasmo o comentarios despectivos sutiles.",
+                    "Desprecio por el tiempo o el trabajo ajeno."
+                ],
+                acoso: [
+                    "<strong>Acoso Sexual:</strong> Realizar requerimientos de carácter sexual no consentidos por cualquier medio (físico, verbal, no verbal), que amenacen o perjudiquen la situación laboral o las oportunidades en el empleo de la persona. Incluye contacto físico no deseado, envío de material explícito sin consentimiento, o presiones para obtener favores sexuales.",
+                    "<strong>Acoso Laboral:</strong> Toda conducta que constituya agresión u hostigamiento. Con la nueva ley, ya no es necesaria la reiteración de estas conductas para que se consideren acoso; un solo acto de hostigamiento o agresión grave es suficiente para ser denunciado y sancionado. Esto incluye, entre otros, juzgar ofensivamente el desempeño, aislar socialmente al trabajador/a, sobrecargar o infracargar de trabajo de forma discriminatoria, difundir rumores maliciosos, o descalificar públicamente su trabajo.",
+                    "<strong>Violencia en el Trabajo:</strong> Cualquier acción, incidente o comportamiento que se aparta de lo razonable, mediante el cual una persona es agredida, amenazada, humillada o lesionada en el ejercicio de su actividad profesional o como consecuencia directa de la misma. Puede ser un acto único pero grave, como agresiones físicas, amenazas directas, insultos graves o daños a la propiedad en el lugar de trabajo. Esto incluye la violencia ejercida por terceros (apoderados, estudiantes, etc.)."
+                ]
+            };
+            
+            const protocoloData = [
+                { step: 1, title: "Recepción de la Denuncia en el Establecimiento", description: "La denuncia debe ser recibida por la Coordinadora de Convivencia Escolar o, en su defecto, por un miembro capacitado del equipo directivo. La denuncia puede ser verbal o escrita, no es anónima y, si es interpuesta por un tercero, requiere autorización explícita de la persona afectada." },
+                { step: 2, title: "Primera Acogida y Levantamiento de Acta", description: "La Coordinadora de Convivencia Escolar realiza la primera acogida en un espacio seguro y confidencial, levanta un acta detallada de los hechos (entregando copia al denunciante) y recopila los antecedentes iniciales." },
+                { step: 3, title: "Comunicación al Empleador y Medidas de Resguardo", description: "Con los antecedentes, la Dirección del establecimiento comunica formalmente la denuncia al empleador (SLEP Elqui) y solicita la adopción de medidas de resguardo inmediatas, como la derivación a atención psicológica temprana para la víctima y la separación de espacios físicos si es necesario." },
+                { step: 4, title: "Inicio de la Investigación Formal (Empleador)", description: "Una vez notificado, el empleador (SLEP Elqui) tiene 3 días hábiles para iniciar la investigación formal (sea interna o derivándola a la Inspección del Trabajo). Esta etapa se rige por los plazos y principios de la ley, garantizando el debido proceso." },
+                { step: 5, title: "Conclusión y Aplicación de Medidas", description: "La investigación debe concluir en 30 días. Con el informe final, el empleador aplica las sanciones y medidas correctivas correspondientes en un plazo de 15 días, informando a las partes y sobre los canales de denuncia penal si corresponde." }
+            ];
+
+            // Navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNav = document.getElementById('mobile-nav');
+            const sections = document.querySelectorAll('main section');
+
+            function setActiveLink() {
+                let index = sections.length;
+                while(--index && window.scrollY + 100 < sections[index].offsetTop) {}
+                
+                navLinks.forEach((link) => link.classList.remove('active'));
+                if (navLinks[index]) {
+                    navLinks[index].classList.add('active');
+                    mobileNav.value = navLinks[index].getAttribute('href');
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            mobileNav.addEventListener('change', (e) => {
+                document.querySelector(e.target.value).scrollIntoView({ behavior: 'smooth' });
+            });
+
+            window.addEventListener('scroll', setActiveLink);
+            setActiveLink();
+
+            // Chart.js
+            const ctx = document.getElementById('principiosChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Confidencialidad', 'Imparcialidad', 'Celeridad', 'Perspectiva de Género', 'Debido Proceso', 'No Revictimización'],
+                    datasets: [{
+                        label: 'Principios Ley Karin',
+                        data: [16.6, 16.6, 16.6, 16.6, 16.6, 16.6],
+                        backgroundColor: [
+                            '#a38560',
+                            '#d4bba2',
+                            '#eaddd7',
+                            '#6b5b4c',
+                            '#A9A9A9',
+                            '#D3D3D3'
+                        ],
+                        borderColor: '#fdfbf8',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Legal Frameworks Tabs
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const contentContainer = document.getElementById('legal-framework-content');
+
+            function updateContent(targetId) {
+                const data = legalFrameworks[targetId];
+                contentContainer.innerHTML = `
+                    <h3 class="text-xl font-bold mb-2 text-[#a38560]">${data.title} <button class="read-aloud-button ml-2" aria-label="Reproducir audio de ${data.title}" data-section-text="${data.content}">🔊 Escuchar</button></h3>
+                    <p class="text-gray-700 text-justify">${data.content}</p>
+                `;
+                // Re-attach event listeners for new buttons
+                attachReadAloudListeners();
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    updateContent(button.dataset.target);
+                });
+            });
+            updateContent('docente');
+
+            // Conductas lists
+            const incivicasList = document.getElementById('incivicas-list');
+            incivicasList.innerHTML = ''; // Clear previous content
+            conductasData.incivicas.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="text-yellow-600 mr-2" aria-hidden="true">●</span>${item}`;
+                incivicasList.appendChild(li);
+            });
+
+            const acosoList = document.getElementById('acoso-list');
+            acosoList.innerHTML = ''; // Clear previous content
+            conductasData.acoso.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="text-red-600 mr-2" aria-hidden="true">●</span>${item}`;
+                acosoList.appendChild(li);
+            });
+            
+            // Protocolo steps
+            const protocoloContainer = document.getElementById('protocolo-steps');
+            protocoloContainer.innerHTML = ''; // Clear previous content
+            protocoloData.forEach((item, index) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'flex';
+                stepDiv.innerHTML = `
+                    <div class="flex flex-col items-center mr-4">
+                        <div>
+                            <div class="step-circle">${item.step}</div>
+                        </div>
+                        ${index < protocoloData.length - 1 ? '<div class="step-line"></div>' : ''}
+                    </div>
+                    <div class="pb-8">
+                        <p class="mb-2 text-lg font-semibold">${item.title} <button class="read-aloud-button ml-2" aria-label="Reproducir audio de paso ${item.step}: ${item.title}" data-section-text="${item.title}. ${item.description}">🔊 Escuchar</button></p>
+                        <p class="text-gray-600 text-justify">${item.description}</p>
+                    </div>
+                `;
+                protocoloContainer.appendChild(stepDiv);
+            });
+
+            // Text-to-Speech functionality
+            let synth = window.speechSynthesis;
+            let currentButton = null;
+            let voices = [];
+
+            function populateVoiceList() {
+                voices = synth.getVoices();
+            }
+
+            populateVoiceList();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoiceList;
+            }
+
+            // Centralized function to reset button UI and state
+            function resetSpeechUI() {
+                if (currentButton) {
+                    currentButton.classList.remove('playing');
+                    currentButton.textContent = '🔊 Escuchar';
+                }
+                currentButton = null;
+            }
+
+            function speakText(text, button) {
+                if (synth.speaking && button === currentButton) {
+                    synth.cancel();
+                    return;
+                }
+                
+                if (synth.speaking) {
+                    synth.cancel();
+                }
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'es-ES';
+
+                // Voice selection logic
+                const preferredVoices = [
+                    "Google español",
+                    "Microsoft Helena - Spanish (Spain)",
+                    "Paulina" // macOS
+                ];
+                let selectedVoice = voices.find(voice => preferredVoices.includes(voice.name) && voice.lang.startsWith('es-'));
+                if (!selectedVoice) {
+                    selectedVoice = voices.find(voice => voice.lang === 'es-ES' && voice.default);
+                }
+                if (!selectedVoice) {
+                    selectedVoice = voices.find(voice => voice.lang === 'es-ES' || voice.lang.startsWith('es-'));
+                }
+
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                } else {
+                    console.warn('No se encontró una voz preferida en español. Usando la voz predeterminada.');
+                }
+
+                utterance.onstart = () => {
+                    button.classList.add('playing');
+                    button.textContent = '⏸️ Pausar';
+                    currentButton = button;
+                };
+
+                utterance.onend = () => {
+                    resetSpeechUI();
+                };
+
+                utterance.onerror = (event) => {
+                    if (event.error !== 'interrupted') {
+                        console.error('Error en la síntesis de voz:', event.error);
+                    }
+                    resetSpeechUI();
+                };
+
+                synth.speak(utterance);
+            }
+            
+            function attachReadAloudListeners() {
+                document.querySelectorAll('.read-aloud-button').forEach(button => {
+                    const newButton = button.cloneNode(true);
+                    button.parentNode.replaceChild(newButton, button);
+
+                    newButton.addEventListener('click', () => {
+                        let sectionId = newButton.dataset.section;
+                        let sectionText = newButton.dataset.sectionText;
+                        let textToSpeak = '';
+
+                        if (sectionId) {
+                            const sectionElements = sectionId.split(',').map(id => document.getElementById(id.trim())).filter(Boolean);
+                            textToSpeak = sectionElements.map(el => {
+                                const clone = el.cloneNode(true);
+                                clone.querySelectorAll('[aria-hidden="true"]').forEach(hiddenEl => hiddenEl.remove());
+                                let text = clone.innerText || clone.textContent;
+                                return text.replace(/[*●]/g, ' ');
+                            }).join(' \n ');
+                        } else if (sectionText) {
+                            textToSpeak = sectionText;
+                        }
+                        
+                        if (textToSpeak) {
+                            speakText(textToSpeak.trim(), newButton);
+                        }
+                    });
+                });
+            }
+            
+            attachReadAloudListeners();
+
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = populateVoiceList;
+            }
+
+            // Modal functionality
+            const modal = document.getElementById('sumario-modal');
+
+            window.toggleModal = function(modalId) {
+                const targetModal = document.getElementById(modalId);
+                if (targetModal.style.display === 'flex') {
+                    targetModal.style.display = 'none';
+                    if (synth.speaking) {
+                        synth.cancel();
+                    }
+                } else {
+                    targetModal.style.display = 'flex';
+                }
+            }
+
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                    if (synth.speaking) {
+                        synth.cancel();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
